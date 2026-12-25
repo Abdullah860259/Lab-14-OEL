@@ -1,0 +1,128 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 320 180"
+     shape-rendering="crispEdges">
+
+    <!-- Pastel sky -->
+    <rect width="320" height="180" fill="#D6E7F5"/>
+
+    <!-- Sun -->
+    <path d="M260 12 H280 V17 H285 V37
+             H280 V42 H260 V37 H255 V17
+             H260 Z" fill="#F8DFAB"/>
+
+    <!-- Clouds -->
+    <path d="M20 25 H35 V15 H55 V25 H70
+             V40 H20 Z" fill="#FFF9ED"/>
+
+    <path d="M195 35 H205 V25 H225 V35
+             H240 V45 H195 Z" fill="#FFFFFF"/>
+
+    <!-- Grass -->
+    <rect y="140" width="320" height="40"
+          fill="#D4E8DA"/>
+
+    <rect y="165" width="320" height="15"
+          fill="#B4D1BA"/>
+
+    <!-- Hospital shadow -->
+    <rect x="65" y="150" width="190"
+          height="10" fill="#A5BDAE"/>
+
+    <!-- Hospital building -->
+    <rect x="70" y="65" width="180"
+          height="85" fill="#596575"/>
+
+    <rect x="75" y="70" width="170"
+          height="75" fill="#FFF9ED"/>
+
+    <!-- Lavender roof -->
+    <rect x="60" y="55" width="200"
+          height="15" fill="#A7A0C8"/>
+
+    <rect x="65" y="50" width="190"
+          height="10" fill="#E1DDF5"/>
+
+    <!-- Hospital sign -->
+    <rect x="135" y="20" width="50"
+          height="35" fill="#596575"/>
+
+    <rect x="140" y="25" width="40"
+          height="30" fill="#FFF9ED"/>
+
+    <!-- Medical cross -->
+    <rect x="155" y="30" width="10"
+          height="20" fill="#8AB9A3"/>
+
+    <rect x="150" y="35" width="20"
+          height="10" fill="#8AB9A3"/>
+
+    <!-- Windows -->
+    <g fill="#9DB9D3">
+        <rect x="85" y="80" width="25" height="25"/>
+        <rect x="120" y="80" width="25" height="25"/>
+        <rect x="175" y="80" width="25" height="25"/>
+        <rect x="210" y="80" width="25" height="25"/>
+    </g>
+
+    <g fill="#EAF5FF">
+        <rect x="90" y="85" width="8" height="15"/>
+        <rect x="125" y="85" width="8" height="15"/>
+        <rect x="180" y="85" width="8" height="15"/>
+        <rect x="215" y="85" width="8" height="15"/>
+    </g>
+
+    <!-- Entrance -->
+    <rect x="140" y="110" width="40"
+          height="40" fill="#596575"/>
+
+    <rect x="145" y="115" width="13"
+          height="35" fill="#D6E7F5"/>
+
+    <rect x="162" y="115" width="13"
+          height="35" fill="#D6E7F5"/>
+
+    <!-- Entrance canopy -->
+    <rect x="130" y="105" width="60"
+          height="10" fill="#E1DDF5"/>
+
+    <!-- Walkway -->
+    <rect x="140" y="150" width="40"
+          height="30" fill="#E6D8C5"/>
+
+    <!-- Left tree -->
+    <rect x="32" y="110" width="10"
+          height="40" fill="#B69A80"/>
+
+    <path d="M22 75 H52 V85 H62 V115
+             H52 V125 H22 V115 H12 V85
+             H22 Z" fill="#9FC4AA"/>
+
+    <rect x="22" y="85" width="15"
+          height="20" fill="#C4DFC9"/>
+
+    <!-- Right tree -->
+    <rect x="280" y="110" width="10"
+          height="40" fill="#B69A80"/>
+
+    <path d="M270 75 H300 V85 H310 V115
+             H300 V125 H270 V115 H260 V85
+             H270 Z" fill="#9FC4AA"/>
+
+    <rect x="270" y="85" width="15"
+          height="20" fill="#C4DFC9"/>
+
+    <!-- Flower patches -->
+    <g fill="#E1DDF5">
+        <rect x="50" y="155" width="6" height="6"/>
+        <rect x="65" y="165" width="6" height="6"/>
+        <rect x="260" y="160" width="6" height="6"/>
+    </g>
+
+    <g fill="#F8DFCB">
+        <rect x="20" y="160" width="6" height="6"/>
+        <rect x="245" y="155" width="6" height="6"/>
+        <rect x="290" y="165" width="6" height="6"/>
+    </g>
+
+</svg>
