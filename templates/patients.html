@@ -1,0 +1,264 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Page heading -->
+
+<div class="dashboard-heading">
+
+    <div>
+        <p class="section-label">
+            WORKSPACE / PATIENT DIRECTORY
+        </p>
+
+        <h1>Patient Records</h1>
+
+        <p class="subtitle">
+            Every patient matters. Keep their records organized.
+        </p>
+    </div>
+
+    <span class="dashboard-tag">
+        PATIENT MANAGEMENT
+    </span>
+
+</div>
+
+<!-- Patient banner -->
+
+<section class="form-banner patient-banner">
+
+    <div>
+
+        <span class="section-label">
+            ✦ THE PIXELCARE COMMUNITY
+        </span>
+
+        <h2>Care starts here.</h2>
+
+        <p>
+            Search, view and manage your registered
+            patient information.
+        </p>
+
+        <a href="/register" class="btn">
+            + Register New Patient
+        </a>
+
+    </div>
+
+    <div class="patient-banner-art">
+
+        <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+             alt="PixelCare doctor">
+
+    </div>
+
+</section>
+
+<!-- Records panel -->
+
+<section class="panel patient-panel">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Patient Directory</h2>
+
+            <p class="subtitle">
+                Browse and manage patient records.
+            </p>
+        </div>
+
+        <span class="records-badge">
+            {{ patients | length }} Records
+        </span>
+
+    </div>
+
+    <!-- Search controls -->
+
+    <form action="/patients"
+          method="GET"
+          class="search-form patient-search">
+
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search by patient name or ID..."
+               aria-label="Search patients">
+
+        <button type="submit" class="btn">
+            Search
+        </button>
+
+        <a href="/patients" class="btn btn-secondary">
+            Reset
+        </a>
+
+    </form>
+
+    <!-- Patient records table -->
+
+    <div class="table-wrapper">
+
+        <table class="patient-table">
+
+            <thead>
+
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for patient in patients %}
+
+                <tr>
+
+                    <td>
+                        <span class="patient-id">
+                            #{{ patient[0] }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="patient-name">
+
+                            <span class="patient-avatar">
+                                {{ patient[1][0] | upper }}
+                            </span>
+
+                            <span>{{ patient[1] }}</span>
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ patient[2] }}</td>
+
+                    <td>
+                        <span class="gender-tag">
+                            {{ patient[3] }}
+                        </span>
+                    </td>
+
+                    <td>{{ patient[4] }}</td>
+
+                    <td class="address-cell">
+                        {{ patient[5] or 'Not provided' }}
+                    </td>
+
+                    <td>
+
+                        <div class="actions patient-actions">
+
+                            <a href="/edit/{{ patient[0] }}"
+                               class="btn btn-small edit-btn">
+                                Edit
+                            </a>
+
+                            <form action="/delete/{{ patient[0] }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Are you sure you want to delete this patient record?');">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        class="btn btn-small btn-danger delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="patient-empty">
+
+                            <img src="{{ url_for('static', filename='assets/heart.svg') }}"
+                                 alt="">
+
+                            <h2>No records found.</h2>
+
+                            <p>
+                                Try another search or register
+                                a new patient.
+                            </p>
+
+                            <a href="/patients"
+                               class="text-link">
+                                View all patients →
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="records-footer">
+
+        <p class="record-count">
+            Showing {{ patients | length }} patient record(s)
+        </p>
+
+        <span class="records-note">
+            ▣ Confidential patient information
+        </span>
+
+    </div>
+
+</section>
+
+<!-- Privacy reminder -->
+
+<div class="patient-reminder">
+
+    <img src="{{ url_for('static', filename='assets/heart.svg') }}"
+         alt="">
+
+    <div>
+
+        <h3>Care with responsibility.</h3>
+
+        <p>
+            Patient information is confidential.
+            Only authorized personnel should access
+            or modify these records.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

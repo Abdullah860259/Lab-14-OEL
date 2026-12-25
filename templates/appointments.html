@@ -1,0 +1,335 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+
+    <div>
+
+        <p class="section-label">
+            WORKSPACE / APPOINTMENT DIRECTORY
+        </p>
+
+        <h1>Appointments</h1>
+
+        <p class="subtitle">
+            Every appointment is a step towards better health.
+        </p>
+
+    </div>
+
+    <span class="dashboard-tag">
+        APPOINTMENT MANAGEMENT
+    </span>
+
+</div>
+
+<!-- Appointment banner -->
+
+<section class="form-banner appointment-banner">
+
+    <div>
+
+        <span class="section-label">
+            ✦ MAKING TIME FOR CARE
+        </span>
+
+        <h2>Care, one visit at a time.</h2>
+
+        <p>
+            View scheduled visits and keep track of
+            patient and doctor appointments.
+        </p>
+
+    </div>
+
+    <div class="pixel-calendar">
+
+        <div class="calendar-top">
+            ▪ &nbsp; SCHEDULE &nbsp; ▪
+        </div>
+
+        <div class="calendar-grid">
+
+            {% for day in range(1, 22) %}
+
+                <span class="{{ 'calendar-highlight' if day in [5, 10, 16] else '' }}">
+                    {{ day }}
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Appointment statistics -->
+
+{% set counts = namespace(scheduled=0, completed=0, cancelled=0) %}
+
+{% for appointment in appointments %}
+
+    {% if appointment[5] | lower == 'scheduled' %}
+
+        {% set counts.scheduled = counts.scheduled + 1 %}
+
+    {% elif appointment[5] | lower == 'completed' %}
+
+        {% set counts.completed = counts.completed + 1 %}
+
+    {% elif appointment[5] | lower == 'cancelled' %}
+
+        {% set counts.cancelled = counts.cancelled + 1 %}
+
+    {% endif %}
+
+{% endfor %}
+
+<div class="appointment-stats">
+
+    <div class="appointment-stat total-stat">
+
+        <span class="appointment-stat-icon">▦</span>
+
+        <div>
+            <span class="appointment-number">
+                {{ appointments | length }}
+            </span>
+
+            <p>Total Appointments</p>
+        </div>
+
+    </div>
+
+    <div class="appointment-stat scheduled-stat">
+
+        <span class="appointment-stat-icon">◷</span>
+
+        <div>
+            <span class="appointment-number">
+                {{ counts.scheduled }}
+            </span>
+
+            <p>Scheduled</p>
+        </div>
+
+    </div>
+
+    <div class="appointment-stat completed-stat">
+
+        <span class="appointment-stat-icon">✓</span>
+
+        <div>
+            <span class="appointment-number">
+                {{ counts.completed }}
+            </span>
+
+            <p>Completed</p>
+        </div>
+
+    </div>
+
+    <div class="appointment-stat cancelled-stat">
+
+        <span class="appointment-stat-icon">×</span>
+
+        <div>
+            <span class="appointment-number">
+                {{ counts.cancelled }}
+            </span>
+
+            <p>Cancelled</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Appointment table -->
+
+<section class="panel appointment-panel">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>Appointment Schedule</h2>
+
+            <p class="subtitle">
+                Patient visits and assigned medical professionals.
+            </p>
+
+        </div>
+
+        <span class="records-badge">
+            {{ appointments | length }} Visits
+        </span>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table class="appointment-table">
+
+            <thead>
+
+                <tr>
+                    <th>Appointment ID</th>
+                    <th>Patient</th>
+                    <th>Assigned Doctor</th>
+                    <th>Specialization</th>
+                    <th>Visit Date</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for appointment in appointments %}
+
+                <tr>
+
+                    <td>
+
+                        <span class="patient-id">
+                            #{{ appointment[0] }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="patient-name">
+
+                            <span class="patient-avatar">
+                                {{ appointment[1][0] | upper }}
+                            </span>
+
+                            {{ appointment[1] }}
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <div class="appointment-doctor">
+
+                            <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+                                 alt="">
+
+                            {{ appointment[2] }}
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="appointment-specialty">
+                            {{ appointment[3] }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="appointment-date">
+                            ▦ {{ appointment[4] }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="appointment-status
+                            {% if appointment[5] | lower == 'scheduled' %}
+                                status-scheduled
+                            {% elif appointment[5] | lower == 'completed' %}
+                                status-completed
+                            {% elif appointment[5] | lower == 'cancelled' %}
+                                status-cancelled
+                            {% else %}
+                                status-other
+                            {% endif %}">
+
+                            <span class="status-dot"></span>
+
+                            {{ appointment[5] }}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="6">
+
+                        <div class="patient-empty">
+
+                            <img src="{{ url_for('static', filename='assets/heart.svg') }}"
+                                 alt="">
+
+                            <h2>No appointments found.</h2>
+
+                            <p>
+                                Appointment records will appear here.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="records-footer">
+
+        <p class="record-count">
+            Showing {{ appointments | length }} appointment(s)
+        </p>
+
+        <span class="records-note">
+            ▣ Confidential appointment information
+        </span>
+
+    </div>
+
+</section>
+
+<div class="dashboard-message">
+
+    <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+         alt="Pixel doctor">
+
+    <div>
+
+        <h2>Making every visit count.</h2>
+
+        <p>
+            Organized schedules help patients
+            receive timely and effective care.
+        </p>
+
+    </div>
+
+    <span class="message-sparkle">✦</span>
+
+</div>
+
+{% endblock %}

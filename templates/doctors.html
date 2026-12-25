@@ -1,0 +1,197 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+
+    <div>
+
+        <p class="section-label">
+            WORKSPACE / MEDICAL TEAM
+        </p>
+
+        <h1>Our Doctors</h1>
+
+        <p class="subtitle">
+            Meet the people behind better healthcare.
+        </p>
+
+    </div>
+
+    <span class="dashboard-tag">
+        MEDICAL DIRECTORY
+    </span>
+
+</div>
+
+<!-- Medical team banner -->
+
+<section class="form-banner team-banner">
+
+    <div>
+
+        <span class="section-label">
+            ✦ THE PEOPLE BEHIND PIXELCARE
+        </span>
+
+        <h2>Better care, together.</h2>
+
+        <p>
+            Meet our dedicated medical professionals
+            and explore their areas of specialization.
+        </p>
+
+        <span class="team-count">
+            ✚ {{ doctors | length }} Registered Doctors
+        </span>
+
+    </div>
+
+    <img class="team-hospital"
+         src="{{ url_for('static', filename='assets/hospital.svg') }}"
+         alt="PixelCare hospital">
+
+</section>
+
+<!-- Medical team directory -->
+
+<div class="section-heading">
+
+    <div>
+        <h2>Medical Team</h2>
+
+        <p class="subtitle">
+            Registered healthcare professionals.
+        </p>
+    </div>
+
+    <span class="section-label">
+        DOCTOR DIRECTORY
+    </span>
+
+</div>
+
+<div class="doctor-grid pixel-doctor-grid">
+
+    {% for doctor in doctors %}
+
+    <article class="doctor-card pixel-doctor-card">
+
+        <div class="doctor-card-top">
+
+            <span class="doctor-id">
+                DOC #{{ doctor[0] }}
+            </span>
+
+            <span class="doctor-status">
+                <span></span>
+                Registered
+            </span>
+
+        </div>
+
+        <!-- Pixel character -->
+
+        <div class="doctor-portrait">
+
+            <span class="portrait-star star-left">
+                ✦
+            </span>
+
+            <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+                 alt="Decorative pixel doctor character">
+
+            <span class="portrait-star star-right">
+                ✧
+            </span>
+
+        </div>
+
+        <!-- Doctor information -->
+
+        <div class="doctor-profile">
+
+            <h2>{{ doctor[1] }}</h2>
+
+            <span class="specialization">
+                ✚ {{ doctor[2] }}
+            </span>
+
+        </div>
+
+        <div class="doctor-contact">
+
+            <div class="contact-item">
+
+                <span class="contact-icon">@</span>
+
+                <div>
+                    <small>EMAIL ADDRESS</small>
+                    <p>{{ doctor[3] }}</p>
+                </div>
+
+            </div>
+
+            <div class="contact-item">
+
+                <span class="contact-icon">☎</span>
+
+                <div>
+                    <small>PHONE NUMBER</small>
+                    <p>{{ doctor[4] }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="doctor-card-footer">
+
+            <span>PIXELCARE MEDICAL TEAM</span>
+
+            <span>✦</span>
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="panel doctor-empty">
+
+        <h2>No doctors registered.</h2>
+
+        <p>
+            Doctor records will appear here
+            when available.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Bottom message -->
+
+<div class="dashboard-message">
+
+    <img src="{{ url_for('static', filename='assets/heart.svg') }}"
+         alt="">
+
+    <div>
+
+        <h2>Different skills. One purpose.</h2>
+
+        <p>
+            Working together towards a healthier community.
+        </p>
+
+    </div>
+
+    <span class="message-sparkle">✦</span>
+
+</div>
+
+{% endblock %}

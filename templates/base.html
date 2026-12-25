@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PixelCare | Hospital Management</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='assets/heart.svg') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img class="pixel-logo"
+                 src="{{ url_for('static', filename='assets/heart.svg') }}"
+                 alt="PixelCare logo">
+
+            <h2>pixelcare.</h2>
+
+            <p>HOSPITAL MANAGEMENT</p>
+
+        </div>
+
+        <div class="sidebar-decoration">
+            ✦ ───────── ✦
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+
+            <a href="/"
+               class="{{ 'active' if request.path == '/' else '' }}">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/patients"
+               class="{{ 'active' if request.path == '/patients' or request.path.startswith('/edit/') else '' }}">
+                <span class="nav-icon">▤</span>
+                Patient Records
+            </a>
+
+            <a href="/register"
+               class="{{ 'active' if request.path == '/register' else '' }}">
+                <span class="nav-icon">✚</span>
+                Register Patient
+            </a>
+
+            <a href="/doctors"
+               class="{{ 'active' if request.path == '/doctors' else '' }}">
+                <span class="nav-icon">✦</span>
+                Doctors
+            </a>
+
+            <a href="/appointments"
+               class="{{ 'active' if request.path == '/appointments' else '' }}">
+                <span class="nav-icon">▣</span>
+                Appointments
+            </a>
+
+        </nav>
+
+        <div class="sidebar-note">
+
+            <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+                 class="sidebar-doctor"
+                 alt="Pixel doctor">
+
+            <h3>Small steps.</h3>
+            <p>Better health.</p>
+
+            <div class="online-status">
+                <span class="online-dot"></span>
+                System online
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <form action="/logout" method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-btn">
+                    ↪ &nbsp; Sign Out
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">
+                    PIXELCARE / WORKSPACE
+                </span>
+                <p>Hospital Administration Portal</p>
+            </div>
+
+            <span class="admin-badge">
+                ◉ Administrator
+            </span>
+
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+        <footer>
+            <p>✦ PixelCare — Small steps, better health.</p>
+            <p>Hospital Management System |
+                AICT Open-Ended Lab</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | PixelCare</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='assets/heart.svg') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="login-page pixel-login">
+
+    <div class="login-shell">
+
+        <!-- Illustrated left section -->
+
+        <section class="login-illustration">
+
+            <div class="login-brand">
+
+                <img src="{{ url_for('static', filename='assets/heart.svg') }}"
+                     alt="PixelCare logo">
+
+                <h2>pixelcare.</h2>
+
+            </div>
+
+            <span class="section-label">
+                ✦ WELCOME TO YOUR WORKSPACE
+            </span>
+
+            <h1>Small steps.<br>Better health.</h1>
+
+            <p>
+                A little organization makes
+                a big difference in patient care.
+            </p>
+
+            <div class="login-hospital">
+
+                <img src="{{ url_for('static', filename='assets/hospital.svg') }}"
+                     alt="Pastel pixel-art hospital">
+
+            </div>
+
+            <div class="login-character">
+
+                <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+                     alt="PixelCare doctor mascot">
+
+                <div class="speech-bubble">
+                    Ready to make a difference today?
+                </div>
+
+            </div>
+
+            <div class="illustration-footer">
+                ✦ &nbsp; CARE · COMMUNITY · CONNECTION
+            </div>
+
+        </section>
+
+        <!-- Login form -->
+
+        <section class="login-form-side">
+
+            <div class="login-form-content">
+
+                <div class="login-icon">
+
+                    <img src="{{ url_for('static', filename='assets/heart.svg') }}"
+                         alt="Medical heart">
+
+                </div>
+
+                <p class="section-label">
+                    ADMINISTRATION PORTAL
+                </p>
+
+                <h1>Welcome back!</h1>
+
+                <p class="login-description">
+                    Sign in to continue to your hospital workspace.
+                </p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% for category, message in messages %}
+
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endwith %}
+
+                <form action="/login" method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Enter your username"
+                               maxlength="50"
+                               autocomplete="username"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   maxlength="128"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    id="togglePassword"
+                                    aria-controls="password"
+                                    aria-pressed="false">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn pixel-login-btn">
+                        Sign In →
+                    </button>
+
+                </form>
+
+                <div class="login-security">
+
+                    <span class="security-icon">▣</span>
+
+                    <div>
+                        <strong>Protected workspace</strong>
+                        <p>Authorized personnel only.</p>
+                    </div>
+
+                </div>
+
+                <div class="pixel-login-footer">
+
+                    <p>PixelCare Hospital Management System</p>
+
+                    <p>AICT Open-Ended Lab · 2026</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const toggleButton =
+            document.getElementById("togglePassword");
+
+        toggleButton.addEventListener("click", function () {
+
+            const hidden =
+                passwordInput.type === "password";
+
+            passwordInput.type =
+                hidden ? "text" : "password";
+
+            toggleButton.textContent =
+                hidden ? "Hide" : "Show";
+
+            toggleButton.setAttribute(
+                "aria-pressed", String(hidden)
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

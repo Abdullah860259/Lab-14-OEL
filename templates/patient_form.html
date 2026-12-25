@@ -1,0 +1,311 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+
+    <div>
+        <p class="section-label">
+            WORKSPACE / PATIENT MANAGEMENT
+        </p>
+
+        <h1>
+            {{ "Edit Patient" if editing else "Register Patient" }}
+        </h1>
+
+        <p class="subtitle">
+            {{ "Update existing patient information."
+               if editing else
+               "Every new patient begins a new journey of care." }}
+        </p>
+    </div>
+
+    <span class="dashboard-tag">
+        {{ "UPDATE RECORD" if editing else "NEW RECORD" }}
+    </span>
+
+</div>
+
+<div class="pixel-form-layout">
+
+    <!-- Main form -->
+
+    <section class="panel pixel-form-panel">
+
+        <div class="form-title">
+
+            <span class="form-title-icon">
+                {{ "▤" if editing else "✚" }}
+            </span>
+
+            <div>
+
+                <h2>Patient Information</h2>
+
+                <p>
+                    Please enter accurate patient details.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% if editing %}
+
+        <div class="editing-notice">
+            Editing patient record #{{ patient[0] }}
+        </div>
+
+        {% endif %}
+
+        <form method="POST"
+              action="{{ '/edit/' ~ patient[0] if editing else '/register' }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-section-label">
+                01 / PERSONAL DETAILS
+            </div>
+
+            <div class="form-grid pixel-fields">
+
+                <!-- Full name -->
+
+                <div class="form-group full-field">
+
+                    <label for="name">
+                        Full Name <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Enter patient's full name"
+                           value="{{ patient[1] if editing else '' }}"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <!-- Age -->
+
+                <div class="form-group">
+
+                    <label for="age">
+                        Age <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="number"
+                           id="age"
+                           name="age"
+                           placeholder="e.g. 25"
+                           value="{{ patient[2] if editing else '' }}"
+                           min="0"
+                           max="120"
+                           required>
+
+                    <small class="field-hint">
+                        Age must be between 0 and 120.
+                    </small>
+
+                </div>
+
+                <!-- Gender -->
+
+                <div class="form-group">
+
+                    <label for="gender">
+                        Gender <span class="required-mark">*</span>
+                    </label>
+
+                    <select id="gender"
+                            name="gender"
+                            required>
+
+                        <option value=""
+                            {% if not editing %}selected{% endif %}
+                            disabled>
+                            Select gender
+                        </option>
+
+                        {% for gender in ["Male", "Female", "Other"] %}
+
+                        <option value="{{ gender }}"
+                            {% if editing and patient[3] == gender %}
+                                selected
+                            {% endif %}>
+
+                            {{ gender }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="form-section-label">
+                02 / CONTACT DETAILS
+            </div>
+
+            <div class="form-grid pixel-fields">
+
+                <!-- Phone number -->
+
+                <div class="form-group full-field">
+
+                    <label for="phone">
+                        Phone Number <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="03XXXXXXXXX"
+                           value="{{ patient[4] if editing else '' }}"
+                           pattern="[0-9]{11}"
+                           maxlength="11"
+                           inputmode="numeric"
+                           required>
+
+                    <small class="field-hint">
+                        Enter exactly 11 digits without spaces.
+                    </small>
+
+                </div>
+
+                <!-- Address -->
+
+                <div class="form-group full-field">
+
+                    <label for="address">
+                        Address
+                        <span class="optional-label">Optional</span>
+                    </label>
+
+                    <textarea id="address"
+                              name="address"
+                              rows="4"
+                              maxlength="250"
+                              placeholder="Enter patient's residential address">{{ (patient[5] or '') if editing else '' }}</textarea>
+
+                    <small class="field-hint">
+                        Maximum 250 characters.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="form-note pixel-form-note">
+
+                <span>▣</span>
+
+                <p>
+                    Please verify the information before saving.
+                    Patient records must remain accurate and confidential.
+                </p>
+
+            </div>
+
+            <div class="pixel-form-actions">
+
+                <button type="submit" class="btn">
+
+                    {{ "Save Changes" if editing
+                       else "+ Register Patient" }}
+
+                </button>
+
+                <a href="/patients"
+                   class="btn btn-secondary cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Decorative information sidebar -->
+
+    <aside class="form-guide">
+
+        <div class="guide-card">
+
+            <span class="section-label">
+                ✦ YOUR CARE COMPANION
+            </span>
+
+            <div class="guide-mascot">
+
+                <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+                     alt="PixelCare doctor mascot">
+
+            </div>
+
+            <h2>
+                {{ "Little updates matter." if editing
+                   else "A fresh start!" }}
+            </h2>
+
+            <p>
+                {{ "Accurate records help us provide better care."
+                   if editing else
+                   "Let's welcome another patient to our community." }}
+            </p>
+
+        </div>
+
+        <div class="guide-checklist">
+
+            <h3>Before you save</h3>
+
+            <div class="guide-item">
+                <span>✓</span>
+                Verify the patient's full name.
+            </div>
+
+            <div class="guide-item">
+                <span>✓</span>
+                Confirm their age and gender.
+            </div>
+
+            <div class="guide-item">
+                <span>✓</span>
+                Check the phone number.
+            </div>
+
+            <div class="guide-item">
+                <span>✓</span>
+                Keep information confidential.
+            </div>
+
+        </div>
+
+        <div class="guide-privacy">
+
+            <img src="{{ url_for('static', filename='assets/heart.svg') }}"
+                 alt="">
+
+            <h3>Care with confidence.</h3>
+
+            <p>
+                Only authorized users should
+                access or modify patient records.
+            </p>
+
+        </div>
+
+    </aside>
+
+</div>
+
+{% endblock %}

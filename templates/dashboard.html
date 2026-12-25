@@ -1,0 +1,278 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <div>
+        <p class="section-label">✦ YOUR WORKSPACE</p>
+        <h1>Welcome, Admin!</h1>
+        <p class="subtitle">
+            Here's what's happening at your hospital today.
+        </p>
+    </div>
+
+    <span class="dashboard-tag">
+        MANAGEMENT PORTAL
+    </span>
+</div>
+
+<!-- Welcome banner -->
+
+<section class="welcome-banner pixel-banner">
+
+    <div class="welcome-text">
+
+        <span class="section-label">
+            THE PIXELCARE COMMUNITY
+        </span>
+
+        <h1>A healthier<br>tomorrow.</h1>
+
+        <p>
+            Small steps, better health.
+            Manage your patients, doctors and
+            appointments in one place.
+        </p>
+
+        <a href="/register" class="btn">
+            + Register a Patient
+        </a>
+
+    </div>
+
+    <div class="hospital-art">
+
+        <img src="{{ url_for('static', filename='assets/hospital.svg') }}"
+             alt="Pastel pixel-art hospital">
+
+    </div>
+
+</section>
+
+<!-- Statistics -->
+
+<div class="section-heading">
+    <h2>Hospital Overview</h2>
+    <span class="section-label">LIVE RECORDS</span>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <span class="pixel-stat-icon">▤</span>
+            <span class="stat-tag">01 / PATIENTS</span>
+        </div>
+
+        <div class="number">{{ patient_count }}</div>
+
+        <h3>Total Patients</h3>
+        <p>Registered patient records</p>
+
+        <a href="/patients" class="stat-link">
+            View records →
+        </a>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <span class="pixel-stat-icon">✚</span>
+            <span class="stat-tag">02 / DOCTORS</span>
+        </div>
+
+        <div class="number">{{ doctor_count }}</div>
+
+        <h3>Total Doctors</h3>
+        <p>Healthcare professionals</p>
+
+        <a href="/doctors" class="stat-link">
+            View doctors →
+        </a>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <span class="pixel-stat-icon">▦</span>
+            <span class="stat-tag">03 / VISITS</span>
+        </div>
+
+        <div class="number">{{ appointment_count }}</div>
+
+        <h3>Appointments</h3>
+        <p>Recorded patient appointments</p>
+
+        <a href="/appointments" class="stat-link">
+            View appointments →
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Recent patient records -->
+
+<section class="panel recent-panel">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Recent Patients</h2>
+            <p class="subtitle">
+                Your latest registered patients.
+            </p>
+        </div>
+
+        <a href="/patients" class="text-link">
+            View all →
+        </a>
+
+    </div>
+
+    <form action="/patients"
+          method="GET"
+          class="search-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search by patient name or ID..."
+               aria-label="Search patient records">
+
+        <button type="submit" class="btn">
+            Search
+        </button>
+
+    </form>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for patient in patients %}
+
+                <tr>
+
+                    <td>
+                        <span class="patient-id">
+                            #{{ patient[0] }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="patient-name">
+
+                            <span class="patient-avatar">
+                                {{ patient[1][0] | upper }}
+                            </span>
+
+                            {{ patient[1] }}
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ patient[2] }}</td>
+                    <td>{{ patient[3] }}</td>
+                    <td>{{ patient[4] }}</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        No patient records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Quick actions -->
+
+<section class="panel">
+
+    <div class="section-heading">
+        <div>
+            <h2>Quick Actions</h2>
+            <p class="subtitle">
+                Everything you need, one click away.
+            </p>
+        </div>
+    </div>
+
+    <div class="quick-grid">
+
+        <a href="/register" class="quick-card">
+            <span class="quick-icon">✚</span>
+            <h3>Register Patient</h3>
+            <p>Add a new patient record</p>
+        </a>
+
+        <a href="/patients" class="quick-card">
+            <span class="quick-icon">▤</span>
+            <h3>Patient Records</h3>
+            <p>Search and manage records</p>
+        </a>
+
+        <a href="/doctors" class="quick-card">
+            <span class="quick-icon">✦</span>
+            <h3>Our Doctors</h3>
+            <p>Explore the medical team</p>
+        </a>
+
+        <a href="/appointments" class="quick-card">
+            <span class="quick-icon">▦</span>
+            <h3>Appointments</h3>
+            <p>View patient appointments</p>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Bottom decoration -->
+
+<div class="dashboard-message">
+
+    <img src="{{ url_for('static', filename='assets/doctor.svg') }}"
+         alt="PixelCare doctor mascot">
+
+    <div>
+        <h2>Every little step matters.</h2>
+        <p>
+            Organized records. Better care.
+            Healthier communities.
+        </p>
+    </div>
+
+    <span class="message-sparkle">✦</span>
+
+</div>
+
+{% endblock %}
