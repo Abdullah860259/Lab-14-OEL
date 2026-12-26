@@ -136,7 +136,7 @@ def logout():
 
     session.clear()
 
-    flash("You have been logged out safely. ♡", "success")
+    flash("You have been logged out safely.", "success")
 
     return redirect(url_for("login"))
 
@@ -237,7 +237,7 @@ def register():
         conn.commit()
         conn.close()
 
-        flash("Patient registered successfully! 🌷", "success")
+        flash("Patient registered successfully!", "success")
 
         return redirect(url_for("patients"))
 
@@ -289,7 +289,7 @@ def edit(patient_id):
         conn.commit()
         conn.close()
 
-        flash("Patient information updated! 🎀", "success")
+        flash("Patient information updated successfully!", "success")
 
         return redirect(url_for("patients"))
 
