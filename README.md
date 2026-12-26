@@ -6,7 +6,7 @@ CS-117: Application of ICT
 
 Lab 14 OEL | BESE-17 A | 1/1/2027
 
-Submitted by Shaheer Ahmad Mirza (586378), Abdullah Anwar (588618), Hania Nauman (591944) and Rameen Arjmand (584654).
+Submitted by Shaheer Ahmad Mirza (586378), Abdullah Anwar (588618) and Rameen Arjmand (584654).
 
 Submitted to Saud Kamran. School of Electrical Engineering and Computer Science (SEECS), National University of Sciences & Technology (NUST).
 
@@ -57,4 +57,3 @@ The web pages currently provide viewing access to doctors and appointments. The 
 - Shaheer Ahmad Mirza (586378)
 - Abdullah Anwar (588618)
 - Rameen Arjmand (584654)
-- Hania Nauman (591944)
