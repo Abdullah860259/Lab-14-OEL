@@ -15,15 +15,15 @@ def connect_db():
 def patient_input():
     name = input("Enter patient name: ").strip()
     age = input("Enter age: ").strip()
-    gender = input("Enter gender: ").strip()
+    gender = input("Enter gender (Male/Female/Other): ").strip().title()
     phone = input("Enter phone number: ").strip()
     address = input("Enter address: ").strip()
 
-    if not name or not gender:
-        print("Name and gender cannot be empty.")
+    if not name or len(name) > 100:
+        print("Name cannot be empty and must be 100 characters or fewer.")
         return None
 
-    if not age.isdecimal() or len(age) > 3:
+    if not age.isascii() or not age.isdigit() or len(age) > 3:
         print("Invalid age.")
         return None
 
@@ -31,8 +31,16 @@ def patient_input():
         print("Age must be between 0 and 120.")
         return None
 
+    if gender not in ["Male", "Female", "Other"]:
+        print("Gender must be Male, Female, or Other.")
+        return None
+
     if not phone.isascii() or not phone.isdigit() or len(phone) != 11:
         print("Phone number must contain 11 digits.")
+        return None
+
+    if len(address) > 250:
+        print("Address must be 250 characters or fewer.")
         return None
 
     return (name, int(age), gender, phone, address)

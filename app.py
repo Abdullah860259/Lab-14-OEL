@@ -118,7 +118,7 @@ def login():
             session["user_id"] = user[0]
             session["username"] = user[1]
 
-            flash("Welcome back to BerryCare! ♡", "success")
+            flash("Welcome back to PixelCare! ♡", "success")
 
             return redirect(url_for("dashboard"))
 
