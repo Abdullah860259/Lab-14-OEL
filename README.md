@@ -20,7 +20,7 @@ PixelCare is a hospital administration system with a menu-driven Python program 
 | Appointment directory | View visits by date with the patient, assigned doctor, specialization and status. The page summarizes scheduled, completed and cancelled records. |
 | Interface | Responsive layouts, pixel-art illustrations and feedback messages support navigation and data entry. |
 
-The web workspace supports sign-in, patient registration and management, and viewing doctors and appointments. Doctor and appointment pages are read-only. The local command-line menu supports adding, viewing, searching, updating and deleting patients.
+The web workspace supports sign-in, patient registration and management, and viewing doctors and appointments. The local command-line menu supports adding, viewing, searching, updating and deleting patients.
 
 ## How the system works
 
